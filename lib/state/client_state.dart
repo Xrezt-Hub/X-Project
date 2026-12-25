@@ -5,7 +5,7 @@ class ClientState extends ChangeNotifier {
   // --- Settings ---
   bool _autoExecute = false;
   int _fpsLimit = 60;
-  String _themeColor = '#6C63FF'; // Delta Purple
+  Color _themeColor = const Color(0xFF6C63FF); // Delta Purple
   bool _showFps = true;
   
   // --- Execution ---
@@ -22,7 +22,7 @@ class ClientState extends ChangeNotifier {
   // Getters
   bool get autoExecute => _autoExecute;
   int get fpsLimit => _fpsLimit;
-  Color get themeColor => Color(int.parse(_themeColor.replaceFirst('#', '0xFF')));
+  Color get themeColor => _themeColor;
   bool get showFps => _showFps;
   List<String> get scripts => _scripts;
   String get activeScriptContent => _activeScriptContent;
@@ -63,11 +63,12 @@ class ClientState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Save/Load simulated
   Future<void> saveSettings() async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setBool('auto_execute', _autoExecute);
     prefs.setInt('fps_limit', _fpsLimit);
-    prefs.setString('theme_color', _themeColor);
+    prefs.setString('theme_color', _themeColor.value.toRadixString(16));
     prefs.setBool('show_fps', _showFps);
   }
 }
